@@ -26,8 +26,9 @@ public class ChatOptions
     public double RepeatPenalty { get; set; } = 1.1;
 
     [Range(1, 8192)]
-    public int NumPredict { get; set; } = 256;
+    public int NumPredict { get; set; } = 160;
 
+    // The system prompt with the knowledge base is about 2,000 tokens on its own.
     [Range(128, 131072)]
-    public int NumCtx { get; set; } = 2048;
+    public int NumCtx { get; set; } = 4096;
 }

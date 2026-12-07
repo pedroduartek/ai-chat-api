@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Api.Application;
 
 public sealed record ChatCompletionRequest(
@@ -8,10 +10,11 @@ public sealed record ChatCompletionRequest(
 
 public sealed record ChatMessage(string Role, string Content);
 
+// Ollama reads options in snake_case and silently ignores any other name.
 public sealed record ChatGenerationOptions(
-    double Temperature,
-    double TopP,
-    int TopK,
-    double RepeatPenalty,
-    int NumPredict,
-    int NumCtx);
+    [property: JsonPropertyName("temperature")] double Temperature,
+    [property: JsonPropertyName("top_p")] double TopP,
+    [property: JsonPropertyName("top_k")] int TopK,
+    [property: JsonPropertyName("repeat_penalty")] double RepeatPenalty,
+    [property: JsonPropertyName("num_predict")] int NumPredict,
+    [property: JsonPropertyName("num_ctx")] int NumCtx);

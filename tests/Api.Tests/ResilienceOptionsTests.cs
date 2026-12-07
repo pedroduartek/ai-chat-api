@@ -28,8 +28,13 @@ public class ResilienceOptionsTests
 
         // A human is waiting on the widget, so the whole budget must stay well
         // under the 100s HttpClient default that used to apply.
-        Assert.Equal(25, options.TotalTimeoutSeconds);
+        Assert.Equal(45, options.TotalTimeoutSeconds);
         Assert.True(options.AttemptTimeoutSeconds < options.TotalTimeoutSeconds);
+
+        // One full-length answer must fit in a single attempt: the 2-vCPU VPS
+        // generates about 9.5 tokens/s, so measure against 8 to keep headroom.
+        var worstCaseGenerationSeconds = new ChatOptions().NumPredict / 8d;
+        Assert.True(worstCaseGenerationSeconds < options.AttemptTimeoutSeconds);
 
         // At most one extra generation beyond the first attempt plus one more,
         // never the old 3-retry (4 generations) fan-out.

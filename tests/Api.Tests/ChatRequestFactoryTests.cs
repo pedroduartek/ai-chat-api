@@ -95,4 +95,22 @@ public class ChatRequestFactoryTests
             Assert.DoesNotContain(LegacyRefusal, text, System.StringComparison.OrdinalIgnoreCase);
         }
     }
+
+    [Fact]
+    public async Task Request_SerializesGenerationOptions_WithOllamaSnakeCaseNames()
+    {
+        var request = await CreateFactory().CreateAsync("Who is Pedro?", stream: false);
+
+        // PostAsJsonAsync uses the Web defaults (camelCase); Ollama ignores options it does not know.
+        using var doc = JsonDocument.Parse(JsonSerializer.Serialize(request, JsonSerializerOptions.Web));
+        var options = doc.RootElement.GetProperty("options");
+
+        Assert.Equal(0.3, options.GetProperty("temperature").GetDouble());
+        Assert.Equal(0.9, options.GetProperty("top_p").GetDouble());
+        Assert.Equal(40, options.GetProperty("top_k").GetInt32());
+        Assert.Equal(1.1, options.GetProperty("repeat_penalty").GetDouble());
+        Assert.Equal(160, options.GetProperty("num_predict").GetInt32());
+        Assert.Equal(4096, options.GetProperty("num_ctx").GetInt32());
+        Assert.Equal(6, options.EnumerateObject().Count());
+    }
 }

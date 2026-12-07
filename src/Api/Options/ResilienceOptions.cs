@@ -13,14 +13,14 @@ public class ResilienceOptions
     /// Hard ceiling for one inbound chat request, retries included.
     /// </summary>
     [Range(5, 300)]
-    public int TotalTimeoutSeconds { get; set; } = 25;
+    public int TotalTimeoutSeconds { get; set; } = 45;
 
     /// <summary>
     /// Ceiling for a single attempt against the LLM. Must stay below
     /// <see cref="TotalTimeoutSeconds"/> so a retry can still fit in the budget.
     /// </summary>
     [Range(2, 300)]
-    public int AttemptTimeoutSeconds { get; set; } = 12;
+    public int AttemptTimeoutSeconds { get; set; } = 22;
 
     /// <summary>
     /// Retries after the first attempt. Only transient failures are retried, and

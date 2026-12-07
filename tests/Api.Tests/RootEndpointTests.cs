@@ -29,7 +29,7 @@ public class RootEndpointTests : IClassFixture<ApiApplicationFactory>
         Assert.Equal("ai-chat-api", payload.Service);
         Assert.Equal("ok", payload.Status);
         Assert.Equal("/health", payload.Health);
-        Assert.Equal("/swagger", payload.Docs);
+        Assert.Null(payload.Docs);
     }
 
     [Fact]

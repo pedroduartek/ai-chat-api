@@ -230,8 +230,8 @@ public class ChatServiceTests
         Assert.Equal(0.9, client.LastRequest.Options.TopP);
         Assert.Equal(40, client.LastRequest.Options.TopK);
         Assert.Equal(1.1, client.LastRequest.Options.RepeatPenalty);
-        Assert.Equal(256, client.LastRequest.Options.NumPredict);
-        Assert.Equal(2048, client.LastRequest.Options.NumCtx);
+        Assert.Equal(160, client.LastRequest.Options.NumPredict);
+        Assert.Equal(4096, client.LastRequest.Options.NumCtx);
         Assert.Collection(
             client.LastRequest.Messages,
             message =>

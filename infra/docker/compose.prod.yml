@@ -39,7 +39,6 @@ services:
       - ollama_data:/var/lib/ollama
       - ollama_data:/root/.ollama
     environment:
-      - OLLAMA_ALLOW_PRE_RELEASE=true
       - OMP_NUM_THREADS=2
       - OLLAMA_OMP_NUM_THREADS=2
     deploy:

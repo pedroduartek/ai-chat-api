@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
@@ -45,5 +47,16 @@ public class OpenApiExposureTests
         var response = await client.GetAsync("/openapi/v1.json");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Root_ReturnsOpenApiDocsLink_InDevelopment()
+    {
+        using var factory = BuildFactory("Development");
+        using var client = factory.CreateClient();
+
+        var payload = await client.GetFromJsonAsync<JsonElement>("/");
+
+        Assert.Equal("/openapi/v1.json", payload.GetProperty("docs").GetString());
     }
 }

@@ -10,7 +10,6 @@ services:
     # No local .env required; environment values set here
     environment:
       - ASPNETCORE_URLS=http://+:80
-      - Swagger__Enabled=${Swagger__Enabled:-true}
       - Turnstile__SecretKey=${Turnstile__SecretKey:-}
       - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://ollama:11434}
       - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3.2:1b}
@@ -30,7 +29,7 @@ services:
 
 
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama:0.40.21
     restart: unless-stopped
     # IMPORTANT: do NOT publish Ollama's port in production — internal only
     # Mount the persistent volume to the container path(s) Ollama may use for models.
@@ -40,7 +39,6 @@ services:
       - ollama_data:/var/lib/ollama
       - ollama_data:/root/.ollama
     environment:
-      - OLLAMA_ALLOW_PRE_RELEASE=true
       - OMP_NUM_THREADS=2
       - OLLAMA_OMP_NUM_THREADS=2
     deploy:
@@ -48,7 +46,7 @@ services:
         limits:
           cpus: '2.0'
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:11434/api/tags || exit 1"]
+      test: ["CMD", "ollama", "list"]
       interval: 1m
       timeout: 10s
       retries: 3
@@ -63,6 +61,7 @@ services:
       - "443:443"
     volumes:
       - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/certs:/etc/caddy/certs:ro
       - caddy_data:/data
       - caddy_config:/config
     networks:

@@ -28,7 +28,6 @@ using Polly;
 using Microsoft.Extensions.Http.Resilience;
 
 var builder = WebApplication.CreateBuilder(args);
-var swaggerEnabled = builder.Configuration.GetValue("Swagger:Enabled", builder.Environment.IsDevelopment());
 
 // Surface Serilog sink errors (e.g. Loki connectivity issues) in the console.
 SelfLog.Enable(Console.Error);
@@ -63,8 +62,7 @@ if (!string.IsNullOrEmpty(lokiUrl) && !string.IsNullOrEmpty(lokiUser) && !string
 Log.Logger = loggerConfig.CreateLogger();
 builder.Host.UseSerilog();
 
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddOpenApi();
 builder.Services.AddControllers();
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
@@ -284,11 +282,9 @@ var app = builder.Build();
 
 app.UseForwardedHeaders();
 
-// Swagger exposure is configuration-driven so production can opt in without code changes.
-if (swaggerEnabled)
+if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    app.MapOpenApi();
 }
 
 app.UseSerilogRequestLogging(options =>
@@ -329,14 +325,10 @@ app.UseRateLimiter();
 // Security headers middleware — defense-in-depth alongside Caddy-level headers.
 app.Use(async (context, next) =>
 {
-    var isSwaggerRequest = context.Request.Path.StartsWithSegments("/swagger", StringComparison.OrdinalIgnoreCase);
-
     context.Response.Headers["X-Content-Type-Options"] = "nosniff";
     context.Response.Headers["X-Frame-Options"] = "DENY";
     context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
-    context.Response.Headers["Content-Security-Policy"] = isSwaggerRequest
-        ? "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'"
-        : "default-src 'none'";
+    context.Response.Headers["Content-Security-Policy"] = "default-src 'none'";
     context.Response.Headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
     await next();
 });
@@ -355,8 +347,8 @@ app.UseExceptionHandler(errorApp =>
 // Tell crawlers not to index the API host.
 app.MapGet("/", () =>
 {
-    if (swaggerEnabled)
-        return Results.Ok(new { service = "ai-chat-api", status = "ok", health = "/health", docs = "/swagger" });
+    if (app.Environment.IsDevelopment())
+        return Results.Ok(new { service = "ai-chat-api", status = "ok", health = "/health", docs = "/openapi/v1.json" });
 
     return Results.Ok(new { service = "ai-chat-api", status = "ok", health = "/health" });
 })

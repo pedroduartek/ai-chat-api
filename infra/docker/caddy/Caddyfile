@@ -6,7 +6,7 @@
 # Route the API domain to the internal `api` service. Caddy will handle TLS automatically
 # if the domain resolves to this VPS and ports 80/443 are open.
 api.pedroduartek.com {
-        tls internal
+        tls /etc/caddy/certs/origin.pem /etc/caddy/certs/origin.key
 
         # ── Security headers (defense-in-depth alongside application-level headers) ──
         header {

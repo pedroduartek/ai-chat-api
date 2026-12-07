@@ -11,3 +11,4 @@ AGENTS.md
 
 # Build/publish output (not used by the Docker build)
 artifacts/
+infra/docker/caddy/certs/

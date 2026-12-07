@@ -29,7 +29,7 @@ services:
 
 
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama:0.40.21
     restart: unless-stopped
     # IMPORTANT: do NOT publish Ollama's port in production — internal only
     # Mount the persistent volume to the container path(s) Ollama may use for models.
@@ -47,7 +47,7 @@ services:
         limits:
           cpus: '2.0'
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:11434/api/tags || exit 1"]
+      test: ["CMD", "ollama", "list"]
       interval: 1m
       timeout: 10s
       retries: 3
@@ -62,6 +62,7 @@ services:
       - "443:443"
     volumes:
       - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/certs:/etc/caddy/certs:ro
       - caddy_data:/data
       - caddy_config:/config
     networks:

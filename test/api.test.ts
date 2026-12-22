@@ -84,6 +84,12 @@ describe('service endpoints', () => {
     expect(other.headers.get('Access-Control-Allow-Origin')).toBeNull();
   });
 
+  it('redirects plain HTTP to HTTPS', async () => {
+    const response = await worker.fetch(new Request('http://api.pedroduartek.com/health') as never, fakeAi(() => null), createExecutionContext());
+    expect(response.status).toBe(308);
+    expect(response.headers.get('Location')).toBe('https://api.pedroduartek.com/health');
+  });
+
   it('rejects unknown paths and wrong methods', async () => {
     expect((await call('/nope')).status).toBe(404);
     expect((await call('/chat')).status).toBe(405);

@@ -160,6 +160,11 @@ function withHeaders(request: Request, response: Response): Response {
 
 export default {
   async fetch(request, env, ctx): Promise<Response> {
+    const url = new URL(request.url);
+    if (url.protocol === 'http:' && url.hostname === 'api.pedroduartek.com') {
+      url.protocol = 'https:';
+      return Response.redirect(url.href, 308);
+    }
     if (request.method === 'OPTIONS') return withHeaders(request, new Response(null, { status: 204 }));
 
     const log = new Logger(env);
@@ -170,7 +175,7 @@ export default {
     } catch (error) {
       const known = error instanceof HttpError;
       const status = known ? error.status : 500;
-      const path = new URL(request.url).pathname;
+      const path = url.pathname;
       if (known) log.write('warning', 'Request rejected', { ClientIp: ip, RequestPath: path, StatusCode: status, Reason: error.message });
       else log.write('error', 'Unhandled error', { ClientIp: ip, RequestPath: path, Error: error instanceof Error ? (error.stack ?? error.message) : String(error) });
       response = Response.json(

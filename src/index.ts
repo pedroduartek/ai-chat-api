@@ -1,4 +1,4 @@
-import { answer, ChatUnavailableError, FALLBACK, streamAnswer, validateMessage } from './chat';
+import { answer, ChatUnavailableError, FALLBACK, streamAnswer, validateChat } from './chat';
 import { sendEmail, validateEmail, verifyTurnstile } from './email';
 import type { Env } from './env';
 import { Logger } from './log';
@@ -10,7 +10,6 @@ const ALLOWED_ORIGINS = ['https://pedroduartek.com', 'https://www.pedroduartek.c
 // Keeps one visitor from using up the free daily allocation of Workers AI.
 const CHAT_DAY: Window = { name: 'chat-day', limit: 100, seconds: 86_400 };
 const CHAT_LIMITS: Window[] = [{ name: 'chat', limit: 12, seconds: 60 }, CHAT_DAY];
-const STREAM_LIMITS: Window[] = [{ name: 'stream', limit: 4, seconds: 60 }, CHAT_DAY];
 const EMAIL_LIMITS: Window[] = [{ name: 'email', limit: 3, seconds: 3600 }];
 
 const SECURITY_HEADERS = {
@@ -56,25 +55,24 @@ async function readJson(request: Request, maxBytes: number): Promise<unknown> {
 }
 
 async function handleChat(request: Request, env: Env, ctx: ExecutionContext, log: Logger, ip: string, stream: boolean): Promise<Response> {
-  await limit(env, ip, stream ? STREAM_LIMITS : CHAT_LIMITS);
-  const body = (await readJson(request, 8 * 1024)) as { message?: unknown } | null;
-  const valid = validateMessage(body?.message);
-  if ('error' in valid) throw new HttpError(400, valid.error);
+  await limit(env, ip, CHAT_LIMITS);
+  const input = validateChat(await readJson(request, 32 * 1024));
+  if ('error' in input) throw new HttpError(400, input.error);
 
   const started = Date.now();
-  const fields = { ChatMode: stream ? 'stream' : 'sync', ClientIp: ip, Question: valid.message };
+  const fields = { ChatMode: stream ? 'stream' : 'sync', ClientIp: ip, Question: input.message, HistoryLength: input.history.length };
   try {
     if (stream) {
       let finished = () => {};
       const done = new Promise<void>((resolve) => (finished = resolve));
-      const events = await streamAnswer(env, valid.message, (characters) => {
-        log.write('info', 'Streaming chat request completed', { ...fields, DurationMs: Date.now() - started, StreamedCharacterCount: characters });
+      const events = await streamAnswer(env, input, (text) => {
+        log.write('info', 'Streaming chat request completed', { ...fields, Answer: text, DurationMs: Date.now() - started, IsFallback: text === FALLBACK });
         finished();
       });
       ctx.waitUntil(Promise.race([done, scheduler.wait(25_000)]).then(() => log.flush()));
       return new Response(events, { headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' } });
     }
-    const text = await answer(env, valid.message);
+    const text = await answer(env, input);
     log.write('info', 'Chat request completed', { ...fields, Answer: text, DurationMs: Date.now() - started, IsFallback: text === FALLBACK });
     return Response.json({ answer: text });
   } catch (error) {

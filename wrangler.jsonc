@@ -10,7 +10,9 @@
   "routes": [{ "pattern": "api.pedroduartek.com/*", "zone_name": "pedroduartek.com" }],
   "ai": { "binding": "AI", "remote": true },
   "vars": {
-    "AI_MODEL": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+    "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    // Answers when the main model fails or takes too long.
+    "AI_BACKUP_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "SMTP_HOST": "smtp-relay.brevo.com",
     "EMAIL_FROM": "geral@pedroduartek.com"
   },

@@ -3,6 +3,7 @@ import type { WindowLimiter } from './rateLimit';
 export interface Env {
   AI: Ai;
   AI_MODEL: string;
+  AI_BACKUP_MODEL: string;
   ALL_LIMIT: RateLimit;
   WINDOW_LIMIT: DurableObjectNamespace<WindowLimiter>;
   TURNSTILE_SECRET_KEY: string;

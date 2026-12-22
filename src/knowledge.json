@@ -1,0 +1,110 @@
+[
+  {
+    "title": "Profile",
+    "text": "Pedro Duarte, Senior Software Engineer, based in Lisbon, Portugal. 6 years and 6 months of professional experience, since June 2020. Senior Software Engineer with 6 years and 6 months of experience designing and evolving backend platforms in C#/.NET, microservices, and event-driven systems. My work has centered on system design, delivery, production reliability, and mentoring junior and mid-level engineers. I am particularly interested in developer productivity, automation, and practical AI-assisted development."
+  },
+  {
+    "title": "Contact",
+    "text": "Email: pedroduartek@gmail.com. LinkedIn: https://www.linkedin.com/in/pedroduartek/ GitHub: https://github.com/pedroduartek CV: https://www.pedroduartek.com/cv Contact form: https://www.pedroduartek.com/contact"
+  },
+  {
+    "title": "Hiring, availability, remote work and salary",
+    "text": "These are best discussed with Pedro directly, through the contact form: https://www.pedroduartek.com/contact"
+  },
+  {
+    "title": "Experience: Senior Software Engineer - Tech Lead at Enhesa",
+    "text": "March 2023 to today. Owned the design, maintenance, and evolution of core platform services, including Identity, User Management, Export, Document, and Home Page. Removed a major bottleneck in the Identity Service token flow, cutting average latency from about 1.5 seconds to under 100 milliseconds by redesigning the flow, adding Redis caching aligned with token expiry, and introducing a circuit breaker. Designed and delivered an Integrations Service that enabled configuration-driven integrations without code changes, reducing setup time from weeks to hours or days. Led a cross-service effort that brought production vulnerabilities down to zero. Introduced Stryker mutation testing to raise the quality bar beyond code coverage and expose weak tests with little real validation. Coordinated a company-wide platform domain migration across multiple teams, covering CORS, CSP, network configuration, WAF rules, and SSO dependencies. Migrated CI/CD pipelines from GoCD to Azure DevOps to standardize and automate deployments. Documented the team architecture with Structurizr diagrams to improve shared understanding of service boundaries and dependencies. Worked daily with international teams across multiple time zones, with English as the main working language. Technologies: C# .NET 10, Kafka, Elasticsearch, PostgreSQL, Entity Framework, Kubernetes, ArgoCD, Redis, Structurizr."
+  },
+  {
+    "title": "Experience: Software Engineer at Enhesa",
+    "text": "May 2022 to March 2023. Built and maintained backend services for the Enhesa platform during its continued move toward microservices. Contributed to event-driven systems and day-to-day service delivery across multiple components. Worked primarily with C#/.NET, Kafka, and relational data stores. Technologies: C# .NET, Kafka, SQL Server, Microservices."
+  },
+  {
+    "title": "Experience: Software Engineer at VORTAL",
+    "text": "August 2021 to April 2022. Contributed to the early stages of VORTAL's move from a monolith toward microservices. Helped establish backend patterns that later services could follow. Built backend services using C# .NET Core and SQL Server. Technologies: C# .NET Core, SQL Server, Entity Framework."
+  },
+  {
+    "title": "Experience: Junior Software Engineer at Closer Consulting",
+    "text": "September 2020 to August 2021. Built web features for client projects using .NET MVC and Razor. Worked with SQL Server for application data and reporting needs. Contributed across the delivery cycle, from implementation to bug fixing. Technologies: .NET MVC, Razor, SQL Server."
+  },
+  {
+    "title": "Experience: Intern Software Engineer at Closer Consulting",
+    "text": "June 2020 to September 2020. Learned .NET MVC and the fundamentals of web application development in a real team environment. Supported small features and bug fixes while building confidence in C# and SQL Server. Gained early experience with Razor views and day-to-day software delivery practices. Technologies: .NET MVC, Razor, SQL Server."
+  },
+  {
+    "title": "Skills: Backend",
+    "text": "C# (6 years, since March 2020); .NET 6–10 (6 years, since March 2020); REST APIs (6 years, since March 2020); ASP.NET Core (5 years, since March 2021); Microservices architecture (5 years, since March 2021); Event-driven systems (4 years, since March 2022); Domain-driven design (4 years, since March 2022)"
+  },
+  {
+    "title": "Skills: Data & Messaging",
+    "text": "SQL Server (6 years, since March 2020); Kafka (4 years, since March 2022); PostgreSQL (3 years, since March 2023); Elasticsearch (3 years, since March 2023); Redis (3 years, since March 2023)"
+  },
+  {
+    "title": "Skills: Infrastructure & DevOps",
+    "text": "Docker (5 years, since March 2021); Kubernetes (3 years, since March 2023); Azure DevOps Pipelines (3 years, since March 2023); ArgoCD (3 years, since March 2023); Structurizr (January 2026 to August 2026, no longer in use)"
+  },
+  {
+    "title": "Skills: Testing",
+    "text": "xUnit (6 years, since March 2020); Stryker Mutator (1 year, since January 2025); Vitest (10 months, since February 2026); Playwright (5 months, since July 2026)"
+  },
+  {
+    "title": "Skills: AI",
+    "text": "Claude (10 months, since February 2026); Codex (March 2024 to August 2026, no longer in use); GitHub Copilot (March 2024 to August 2026, no longer in use); Llama (10 months, since February 2026)"
+  },
+  {
+    "title": "Skills: Other",
+    "text": "Tech Lead experience (3 years, since March 2023); Home Assistant (5 years, since September 2021); Zigbee (5 years, since September 2021)"
+  },
+  {
+    "title": "Education: Polytechnic Institute of Setúbal",
+    "text": "Bachelor's Degree in Management Information Systems, September 2017 to June 2020. GPA 15/20. Focused on the intersection of business and technology across the full information systems lifecycle. Key coursework included application development, database management, systems analysis and design, architecture, project management, quality, security, and mathematics"
+  },
+  {
+    "title": "Education: Formabase",
+    "text": "Certificate in Web Creation, October 2016 to February 2017. Practical training in PHP, HTML, and CSS"
+  },
+  {
+    "title": "Conference: Azure Dev Summit",
+    "text": "Participant, October 2025, Lisbon, Portugal. Four-day conference focused on the Microsoft ecosystem, including a full-day hands-on workshop building an application with .NET Aspire."
+  },
+  {
+    "title": "Conference: Web Summit",
+    "text": "Volunteer, November 2019, Lisbon, Portugal. Volunteered in the days leading up to the event, helping with organization ahead of one of the world's best-known technology conferences."
+  },
+  {
+    "title": "Project: DUARTEK Website",
+    "text": "Public-facing website for DUARTEK, my local-first smart-home service built on Home Assistant. A fast, content-driven React site that presents the single-app value, the brands it can integrate, and how the service works, backed by a full CI/CD pipeline. I built it as a content-driven React 19, TypeScript, and Vite single-page app on Vercel. The copy, pricing, FAQ, and brand list live in structured content files; the brand wall serves resized WebP logos, lazy-loaded and deliberately kept out of the JS bundle; and Open Graph metadata plus a generated share image handle link previews. Everything is gated by CI (lint, tests, dependency audit, bundle size, and Lighthouse budgets), and a set of Python scripts generates the brand, favicon, social image, and print-ready flyers so every surface stays consistent. Technologies: React 19, TypeScript, Vite, Tailwind CSS, React Router, Vitest, Biome, Vercel. Page: https://www.pedroduartek.com/projects/duartek Website: https://www.duartek.pt"
+  },
+  {
+    "title": "Project: Personal Website",
+    "text": "The portfolio you are browsing right now: a content-driven personal website built through AI-assisted development, with an AI chat assistant, fast navigation, and interactive ways to explore my background. I built the site as an ongoing product rather than a one-off landing page. Recurring career information is centralized so the content stays consistent as it evolves, while each page keeps its own voice. On top of the core portfolio experience, I added an AI assistant, command palette, terminal experience, and direct contact flows protected with Cloudflare Turnstile to make the site both useful and memorable. AI helped me iterate quickly, but I kept ownership of the design choices, architecture, copy, and quality bar. Technologies: React 19, TypeScript 5, Vite, Tailwind CSS, React Router, Vitest, Biome. Page: https://www.pedroduartek.com/projects/personal-website Code: https://github.com/pedroduartek/personal-website.ai"
+  },
+  {
+    "title": "Project: Ourivesaria Rinchoa Website",
+    "text": "Public-facing website for my parents-in-law's jewelry and watch store, built to present in-store services, wedding rings, and contact details with clear Portuguese copy and strong local-business SEO. I built a focused React SPA around the main customer journeys: homepage, watch repair and maintenance, weddings, and contacts. Business details, route-level SEO metadata, and reusable copy live in centralized content files so the site stays consistent as details evolve. On top of that, I added lazy-loaded routes, an error boundary, responsive layouts, WebP image delivery, LocalBusiness structured data, and tests covering navigation, accessibility, and SEO behavior so the final site feels tailored rather than templated. Technologies: React 19, TypeScript 5, Vite, Tailwind CSS 4, React Router 7, Vitest, Vercel. Page: https://www.pedroduartek.com/projects/ourivesaria-rinchoa Website: https://ourivesariarinchoa.pt Code: https://github.com/pedroduartek/ourivesaria-rinchoa"
+  },
+  {
+    "title": "Project: Home Assistant: Local-First Smart Home",
+    "text": "My self-hosted Home Assistant setup: a local-first smart home that now spans 800+ entities across 14 rooms, with a room-first dashboard, solar and energy optimization, pool automation, AI cameras, and secure remote access, all favouring reliability over novelty. It runs on Home Assistant OS with a large ZHA Zigbee network, mobile presence, and a Lovelace dashboard organized around rooms. Beyond lighting, covers, gates, climate, alarm and reminders, it now runs a solar and energy layer on a Deye inverter and battery, shifting high-draw appliances (pool pump, car charger, water heater) onto real solar surplus and tracking the savings; pool filtration and heating on that same surplus; Reolink cameras with AI detection; and secure remote access over a Cloudflare Tunnel (no open ports, 2FA, geo-block, rate limiting). The rule across every automation stays the same: if it adds complexity without clearly improving daily life, it does not stay. Technologies: Home Assistant OS, Zigbee (ZHA), Reolink, Cloudflare Tunnel, Lovelace, HACS. Page: https://www.pedroduartek.com/projects/home-assistant"
+  },
+  {
+    "title": "Project: AI Chat API",
+    "text": "Serverless backend that powers the conversational assistant and Turnstile-protected email delivery for pedroduartek.com, running Gemma 4 on Cloudflare Workers AI and answering only from the content of this website. I rewrote it as a small TypeScript Cloudflare Worker that calls Gemma 4 on Workers AI, with Llama 3.3 as backup. Its facts are built from the website content on every deploy, so the answers stay in step with the pages, and a fixed set of questions checks the answers before the model or the prompt changes. Streaming responses, Turnstile-verified email delivery, exact rate limits per visitor and structured logging are all there, it fits in the free plan, and a deploy is one command. Answers are faster and better than with the 1B model the server could run. Technologies: TypeScript, Cloudflare Workers, Workers AI, Gemma 4, Llama 3.3, Durable Objects, Cloudflare Turnstile, Vitest. Page: https://www.pedroduartek.com/projects/ai-chat-api Code: https://github.com/pedroduartek/ai-chat-api"
+  },
+  {
+    "title": "Project: Casas Iluminadas",
+    "text": "A public, mobile-first map of decorated houses for Christmas and Halloween. Anyone can find the best-lit houses nearby, add a house with photos and short clips, rate it, comment, and get directions, with no account and no app to install. It runs entirely on Cloudflare's free tier: a Worker serves the static frontend and the API, D1 stores houses, ratings and comments, and R2 stores the media. The frontend is plain HTML, CSS and ES modules with Leaflet, with no build step. Photos are resized and re-encoded on the phone and the server strips all metadata; clips of up to 5 seconds are recorded with the site's own camera or re-recorded from the gallery, which drops sound and location. Every write goes through Turnstile, per-network rate limits, a spam filter and community reports with a moderation board, and hard budget ceilings refuse uploads long before the free tier runs out. Link previews are generated per house, with its photo, rating and address. Technologies: Cloudflare Workers, Cloudflare D1, Cloudflare R2, Turnstile, TypeScript, Leaflet, Vitest. Page: https://www.pedroduartek.com/projects/casas-iluminadas Website: https://casasiluminadas.com Code: https://github.com/pedroduartek/casas-iluminadas"
+  },
+  {
+    "title": "Project: Production Monitor",
+    "text": "A synthetic-monitoring service that runs real end-to-end checks against all my production apps every day and emails a report: instantly when something breaks, and a weekly digest when everything is healthy. I built it as a small .NET 10 console app, using Playwright for .NET, that GitHub Actions runs on a daily cron. It loads each site in a real browser and asserts it renders, verifies the Open Graph image resolves, checks that every TLS certificate still has at least two weeks of validity, and confirms the AI chat API is healthy indirectly through the chat launcher on the site, which only appears once the browser reaches the health endpoint. It then emails a report through the same Brevo account as the API (via MailKit): any failure alerts immediately and exits non-zero, while a passing run only emails once a week. Technologies: C#, .NET 10, Playwright, MailKit, Brevo. Page: https://www.pedroduartek.com/projects/prod-monitor Code: https://github.com/pedroduartek/prod-monitor"
+  },
+  {
+    "title": "How he works",
+    "text": "He likes turning messy technical problems into systems that are easier to reason about, change and trust, and asks early about ownership, failure modes and simplicity. He helps junior and mid-level engineers grow through technical sessions and code reviews. He cares about user experience and takes part in product and UX discussions, even as a backend engineer."
+  },
+  {
+    "title": "Outside work",
+    "text": "Fishing, riding his motorcycle and cooking. He also runs a Home Assistant smart home as a personal lab for automation and reliability."
+  }
+]

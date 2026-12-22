@@ -10,7 +10,8 @@
     "deploy": "npm run check && wrangler deploy",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "npm run typecheck && npm run test"
+    "check": "npm run typecheck && npm run test",
+    "eval": "esbuild eval/run.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/eval.mjs --log-level=error && node node_modules/.cache/eval.mjs"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.13.2",

@@ -365,7 +365,7 @@ static RateLimitPartition<string> CreateTokenBucketPartition(HttpContext httpCon
     if (HttpMethods.IsOptions(httpContext.Request.Method))
         return RateLimitPartition.GetNoLimiter("cors-preflight");
 
-    return RateLimitPartition.GetTokenBucketLimiter(GetClientIp(httpContext.Request), _ => new TokenBucketRateLimiterOptions
+    return RateLimitPartition.GetTokenBucketLimiter(RateLimitPartitionKey.FromClientIp(GetClientIp(httpContext.Request)), _ => new TokenBucketRateLimiterOptions
     {
         TokenLimit = tokenLimit,
         TokensPerPeriod = tokenLimit,
@@ -381,7 +381,7 @@ static RateLimitPartition<string> CreateFixedWindowPartition(HttpContext httpCon
     if (HttpMethods.IsOptions(httpContext.Request.Method))
         return RateLimitPartition.GetNoLimiter("cors-preflight");
 
-    return RateLimitPartition.GetFixedWindowLimiter(GetClientIp(httpContext.Request), _ => new FixedWindowRateLimiterOptions
+    return RateLimitPartition.GetFixedWindowLimiter(RateLimitPartitionKey.FromClientIp(GetClientIp(httpContext.Request)), _ => new FixedWindowRateLimiterOptions
     {
         PermitLimit = permitLimit,
         Window = TimeSpan.FromSeconds(windowSeconds),
